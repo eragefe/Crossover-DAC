@@ -167,7 +167,7 @@ def switch_renderer_output(enabled):
         ["ifconfig", "eth0"], text=True
     )
     match = re.search(r"inet (?:addr:)?(\\d+\\.\\d+\\.\\d+\\.\\d+)", interface)
-    ip = match.group(1) if match else "ROCK Pi S"
+    ip = match.group(1) if match else "GDis DAC"
 
     # Start GMediaRender.
     subprocess.Popen(
@@ -188,7 +188,7 @@ def switch_renderer_output(enabled):
     subprocess.Popen(
         [
             "shairport-sync", "-d",
-            "-a", "GDis_DAC_Rock",
+            "-a", "GDis_DAC",
             "-d", airplay_device
         ],
         stdout=subprocess.DEVNULL,
@@ -202,7 +202,7 @@ def switch_renderer_output(enabled):
         [
             "squeezelite",
             "-o", device,
-            "-n", "GDis_DAC_Rock",
+            "-n", "GDis_DAC",
             "-C", "5"
         ],
         stdout=subprocess.DEVNULL,
@@ -397,7 +397,7 @@ button {
 <div class="container">
 
 <h1>DIGITAL CROSSOVER</h1>
-<div class="subtitle">ROCK Pi S Audio Control</div>
+<div class="subtitle">GDis DAC Audio Control</div>
 
 <div class="card">
 <div class="mode-row">
